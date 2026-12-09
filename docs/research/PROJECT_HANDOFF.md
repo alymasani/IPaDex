@@ -67,17 +67,22 @@ IPaDex separates four conceptual layers (implemented incrementally only after ru
 - Mutually exclusive execution sessions initially (no concurrent macOS + Linux backends in one process).
 - Bounded JIT caches, bounded frame queues (drop stale frames), explicit physical vs. virtual memory accounting, and background/foreground recovery tests.
 
-## 7. Roadmap
+## 7. Roadmap & Current Resume Point (Updated 2026-12-08)
 
 - **M0A**: External research (completed on Windows `[D]`)
 - **M0B**: Source-level audit (completed on Windows `[D]`)
-- **M1A**: Physical-device capability verification & controlled memory experiment
-- **M1B**: Henge/Husk Mac Apps build & runtime reproduction
-- **M1C**: Henge full macOS reproduction
-- **M1D**: `crate` Linux reproduction
-- **M1E**: LinPad and DesktopKit evaluation
-- **M2A**: DesktopKit extraction and adaptation
-- **M2B**: Backend/window integration experiments
-- **M3**: Architecture selection
-- **M4**: Integrated IPaDex MVP
+- **M1A**: Physical-device capability verification & controlled memory experiment — **Host complete `[V]`** (9/9 unit tests PASS, `Standard` + `MemoryEntitled` iOS builds SUCCEEDED, Personal Team provisioning verified for `increased-memory-limit`, `extended-virtual-addressing` confirmed rejected on Personal Team); **physical iPad run blocked on `BLK-001` (USB) & `BLK-002` (Keychain)** `[B]`
+- **M1B**: Henge/Husk Mac Apps build & runtime reproduction — **Host build, host tests & Personal Team provisioning complete `[V]`** (pinned Henge `7b557301` + Husk `29abb512`, 8/8 `make -C tl test` PASS with minimal `tl/Makefile` patch, `HelloAppKit.app` PASS on full `tlios` iOS AppKit shim, `HelloSwiftUI.app` confirmed hanging under `tlrun`, `Henge.app` 17 MB / `9.2 MB` IPA built for `iPhoneOS27.2.sdk`, Personal Team provisioning verified for both `com.macshift.m1b.henge` and `com.macshift.m1b.henge.JITHelper`); **physical iPad execution of Stages 1–6 blocked on `BLK-001` & `BLK-002`** `[B]`. See `docs/research/M1B_RUNTIME_REPORT.md`.
+- **M1C**: Henge full macOS reproduction `[P]`
+- **M1D**: `crate` Linux reproduction `[P]`
+- **M1E**: LinPad and DesktopKit evaluation `[P]`
+- **M2A**: DesktopKit extraction and adaptation `[P]`
+- **M2B**: Backend/window integration experiments `[P]`
+- **M3**: Architecture selection `[P]`
+- **M4**: Integrated IPaDex MVP `[P]`
 - **Later**: Broader application compatibility and performance optimization (AirExtend remains an independent external project; if iPadOS exposes system-level wireless displays, IPaDex consumes them through standard iPadOS display APIs)
+
+### Exact Next-Agent Resume Checklist (Do Not Repeat Completed Host Work)
+1. Verify `xcrun devicectl list devices` shows the M2 iPad and Keychain `codesign` is unlocked/authorized.
+2. Deploy & run `M1ADeviceProbe` and `M1ADeviceProbeMemoryEntitled` (passive foreground/background telemetry + controlled page-touched memory experiment); run `codesign -d --entitlements -` on both `.app` bundles; record verified hardware specs and headroom delta in `M1A_DEVICE_REPORT.md` and `M1A_SIGNING_REPORT.md`.
+3. Deploy `research/upstream/Henge/ios/Henge.xcodeproj` (`HENGE_BUNDLE_IDENTIFIER=com.macshift.m1b.henge`, `HENGE_ENTITLEMENTS=Henge/Henge.personal.entitlements`), inspect `codesign -d --entitlements -`, verify TXM JIT attach (`Xcode` vs `HengeJITHelper` standalone), and execute M1B Stages 1–3 (`hello`, `fnd`/`swifty`/`cxx`/`FW.app`, `HelloAppKit.app`) on the physical M2 iPad.
