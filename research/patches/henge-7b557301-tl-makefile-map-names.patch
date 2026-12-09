@@ -1,0 +1,23 @@
+From: IPaDex M1B Verification <local>
+Subject: [PATCH] tl/Makefile: link loader/tl_bundle.m into map_names test binary
+
+Root cause: Henge commit 074b852 added a call to _tl_cf_main_bundle
+(defined in loader/tl_bundle.m) inside loader/tl_loader.c, but the
+build/map_names target in tl/Makefile manually listed loader sources
+without loader/tl_bundle.m instead of reusing $(LOADER).
+
+Applies cleanly to pinned Henge commit 7b557301195f130f900b1b4cd105c9ecf0fbc109.
+
+--- a/tl/Makefile
++++ b/tl/Makefile
+@@ -91,8 +91,8 @@ test-apps: all apps
+ 	  if echo "$$out" | grep -q '^PASS HelloAppKit' && echo "$$out" | grep -q 'was never loaded'; then echo "ok   HelloAppKit on the toy AppKit, no real AppKit: $$(echo "$$out" | grep '^window')"; \
+ 	  else echo "FAIL HelloAppKit on the toy AppKit"; echo "$$out" | sed 's/^/  /'; fi
+ 
+-$(B)/map_names: tests/map_names.c loader/tl_loader.c loader/tl_tlv.S loader/tl_stubs.m loader/tl_loader.h | $(B)
+-	$(CC) $(CFLAGS) -fobjc-arc tests/map_names.c loader/tl_loader.c loader/tl_tlv.S loader/tl_stubs.m -framework Foundation -o $@
++$(B)/map_names: tests/map_names.c $(LOADER) loader/tl_loader.h | $(B)
++	$(CC) $(CFLAGS) -fobjc-arc tests/map_names.c $(LOADER) -framework Foundation -o $@
+ 
+ test: all $(B)/map_names
+ 	@$(B)/map_names | sed 's/^PASS/ok  /'
