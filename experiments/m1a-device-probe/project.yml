@@ -1,0 +1,81 @@
+name: M1ADeviceProbe
+options:
+  bundleIdPrefix: com.macshift.m1a
+  deploymentTarget:
+    iOS: "18.0"
+    macOS: "15.0"
+  xcodeVersion: "16.0"
+
+configs:
+  Debug: debug
+  DebugMemoryEntitled: debug
+  Release: release
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    GENERATE_INFOPLIST_FILE: NO
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  M1ADeviceProbe:
+    type: application
+    platform: iOS
+    sources:
+      - path: DeviceTelemetry.swift
+      - path: MemoryAllocationExperiment.swift
+      - path: M1ADeviceProbeApp.swift
+    settings:
+      base:
+        INFOPLIST_FILE: Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.macshift.m1a.deviceprobe
+        TARGETED_DEVICE_FAMILY: "2"
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: Standard.entitlements
+          PRODUCT_NAME: M1ADeviceProbe
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+        DebugMemoryEntitled:
+          CODE_SIGN_ENTITLEMENTS: MemoryEntitled.entitlements
+          PRODUCT_NAME: M1ADeviceProbeMemory
+          PRODUCT_BUNDLE_IDENTIFIER: com.macshift.m1a.deviceprobe.memory
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "DEBUG M1A_MEMORY_ENTITLED"
+        Release:
+          CODE_SIGN_ENTITLEMENTS: Standard.entitlements
+          PRODUCT_NAME: M1ADeviceProbe
+
+  M1ADeviceProbeHostTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: DeviceTelemetry.swift
+      - path: MemoryAllocationExperiment.swift
+      - path: M1ADeviceProbeTests.swift
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.macshift.m1a.deviceprobe.hosttests
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGNING_REQUIRED: NO
+
+schemes:
+  M1ADeviceProbe:
+    build:
+      targets:
+        M1ADeviceProbe: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - M1ADeviceProbeHostTests
+
+  M1ADeviceProbeMemoryEntitled:
+    build:
+      targets:
+        M1ADeviceProbe: all
+    run:
+      config: DebugMemoryEntitled

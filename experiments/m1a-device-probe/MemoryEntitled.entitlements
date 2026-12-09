@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Verified provisionable on owner's Personal Development Team (M1A_SIGNING_REPORT.md).
+	     com.apple.developer.kernel.extended-virtual-addressing was tested and rejected by Apple
+	     for Personal Development Teams (requires paid Apple Developer Program) and is omitted. -->
+	<key>com.apple.developer.kernel.increased-memory-limit</key>
+	<true/>
+</dict>
+</plist>
