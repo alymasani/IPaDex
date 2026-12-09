@@ -1,0 +1,77 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Xcode & Swift build artifacts
+DerivedData/
+build/
+.build/
+.swiftpm/
+*.xcarchive
+*.ipa
+*.app
+*.dSYM/
+*.dSYM
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xccheckout
+*.moved-aside
+*.hmap
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+xcuserdata/
+
+# Upstream repository checkouts (keep directory tracked via .gitkeep)
+research/upstream/*
+!research/upstream/.gitkeep
+
+# Firmware dumps, guest OS images, and large binary assets
+*.ipsw
+*.dmg
+*.iso
+*.img
+*.raw
+*.qcow2
+*.vmdk
+*.vhdx
+firmware/
+extracted/
+dyld_shared_cache*
+
+# Proprietary Apple frameworks & binaries
+*.framework/
+*.xcframework/
+*.dylib
+*.tbd
+
+# Signing secrets, provisioning profiles, credentials, pairing files
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.cer
+*.crt
+*.pem
+*.key
+*.jks
+*pairing*
+*.pairrecord
+.env
+.env.*
+Config.local.xcconfig
+*.local.xcconfig
+
+# Sensitive or exported device telemetry
+experiments/m1a-device-probe/exports/
+*telemetry*.json
+*.diag
+*.ips
+*.crash
